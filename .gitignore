@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# environment files (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# local tooling
+.vercel
+.claude/settings.local.json
