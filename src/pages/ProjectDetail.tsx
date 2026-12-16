@@ -14,7 +14,7 @@ export default function ProjectDetail() {
   usePageMeta({
     title: project?.title,
     description: project?.description,
-    path: project ? `/projects/${project.slug}` : '/',
+    path: project ? `/projects/${project.slug}/` : '/',
   });
   if (!project) return <NotFound />;
 

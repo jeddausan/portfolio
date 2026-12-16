@@ -59,7 +59,7 @@ for (const p of projects) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     join(dir, 'index.html'),
-    withMeta(index, { title: `${p.title} | Jed Dausan`, description: p.description, url: `${siteUrl}/projects/${p.slug}` }),
+    withMeta(index, { title: `${p.title} | Jed Dausan`, description: p.description, url: `${siteUrl}/projects/${p.slug}/` }),
   );
 }
 
@@ -72,7 +72,7 @@ writeFileSync(
 );
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = [`${siteUrl}/`, ...projects.map((p) => `${siteUrl}/projects/${p.slug}`)];
+const urls = [`${siteUrl}/`, ...projects.map((p) => `${siteUrl}/projects/${p.slug}/`)];
 writeFileSync(
   join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
