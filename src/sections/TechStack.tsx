@@ -2,7 +2,29 @@ import { techStack } from '../content/skills';
 import { GroupIcon } from '../components/Icon';
 import { Reveal, SectionHeading } from '../components/Reveal';
 
+const SHORT: Record<string, string> = {
+  'VB.NET': 'VB',
+  'C#': 'C#',
+  JavaScript: 'JS',
+  TypeScript: 'TS',
+  HTML5: 'H5',
+  CSS3: 'C3',
+  'Microsoft SQL Server': 'SQL',
+  MySQL: 'My',
+  PostgreSQL: 'PG',
+  'Visual Studio': 'VS',
+  'VS Code': 'VSC',
+  'Claude Code': 'CC',
+  'Cursor AI': 'CUR',
+  GitHub: 'GH',
+  'Progressive Web Applications': 'PWA',
+  'Responsive Web Applications': 'RWD',
+  'Cloud Hosting': 'CLD',
+  'API Integrations': 'API',
+};
+
 function monogram(name: string) {
+  if (SHORT[name]) return SHORT[name];
   const cleaned = name.replace(/[^A-Za-z0-9#. ]/g, '');
   const words = cleaned.split(/\s+/).filter(Boolean);
   if (/^[A-Z0-9#.]{2,6}$/.test(words[0] ?? '')) return words[0].slice(0, 4);

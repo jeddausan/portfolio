@@ -56,7 +56,7 @@ export function Hero() {
             </motion.p>
             <motion.h1
               {...fade(0.12)}
-              className="mt-3 text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl"
+              className="mt-3 text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.035em] text-balance sm:text-6xl lg:text-[4.1rem]"
             >
               Building Better Systems Through <span className="text-gradient">Technology, Operations</span> &amp; Innovation.
             </motion.h1>

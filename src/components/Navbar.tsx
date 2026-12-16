@@ -41,10 +41,12 @@ export function Navbar() {
   // Scroll-spy for the active nav item on the home page.
   useEffect(() => {
     if (!onHome) return;
-    const sections = navLinks.map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[];
+    // "home" and "stack" are observed too, so the highlight clears/updates between nav sections.
+    const ids = ['home', 'stack', ...navLinks.map((l) => l.id)];
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
+        entries.forEach((e) => e.isIntersecting && setActive(e.target.id === 'stack' ? 'experience' : e.target.id));
       },
       { rootMargin: '-45% 0px -50% 0px' },
     );
@@ -76,9 +78,11 @@ export function Navbar() {
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        scrolled || open
-          ? 'border-b border-slate-200/70 bg-[#f7f8fa]/80 backdrop-blur-xl dark:border-white/[0.06] dark:bg-ink-900/75'
-          : 'border-b border-transparent',
+        open
+          ? 'border-b border-slate-200/70 bg-[#f7f8fa] dark:border-white/[0.06] dark:bg-ink-900'
+          : scrolled
+            ? 'border-b border-slate-200/70 bg-[#f7f8fa]/80 backdrop-blur-xl dark:border-white/[0.06] dark:bg-ink-900/75'
+            : 'border-b border-transparent',
       )}
     >
       <a
